@@ -1,26 +1,100 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --clinical-bg: #F5F6F3;
+  --clinical-surface: #FFFFFF;
+  --clinical-text: #24343B;
+  --clinical-secondary: #68777C;
+  --clinical-navy: #193B4A;
+  --clinical-teal: #4E8276;
+  --clinical-border: #DEE5E1;
+  --clinical-subtleGreen: #E7F0EA;
+  --clinical-warningAmber: #B78643;
+  --clinical-warningBg: #F6EEDC;
+  --clinical-criticalRed: #B54B4B;
+  --clinical-criticalBg: #F8E9E7;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--clinical-bg);
+  color: var(--clinical-text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11", "tnum";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom scrollbar for high-density clinical data */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #F0F2EE;
+}
+::-webkit-scrollbar-thumb {
+  background: #CBD6D0;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #4E8276;
+}
+
+/* Tabular figures for clinical metrics and percentages */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Clinical Glassmorphism & Elevation */
+.clinical-glass {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(222, 229, 225, 0.7);
+}
+
+.clinical-card {
+  background: #FFFFFF;
+  border: 1px solid #DEE5E1;
+  border-radius: 0.5rem;
+  box-shadow: 0 1px 3px rgba(25, 59, 74, 0.04);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.clinical-card-interactive {
+  background: #FFFFFF;
+  border: 1px solid #DEE5E1;
+  border-radius: 0.5rem;
+  box-shadow: 0 1px 3px rgba(25, 59, 74, 0.04);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.clinical-card-interactive:hover {
+  border-color: #4E8276;
+  box-shadow: 0 8px 24px rgba(25, 59, 74, 0.09);
+  transform: translateY(-2px);
+}
+
+@layer components {
+  .badge-primary {
+    @apply inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-[#193B4A] text-white shadow-sm;
+  }
+  .badge-teal {
+    @apply inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-[#E7F0EA] text-[#4E8276] border border-[#DEE5E1];
+  }
+  .badge-warning {
+    @apply inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-[#F6EEDC] text-[#B78643] border border-[#DEE5E1];
+  }
+  .badge-critical {
+    @apply inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-[#F8E9E7] text-[#B54B4B] border border-[#B54B4B]/30;
+  }
+  .badge-neutral {
+    @apply inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-gray-100 text-gray-700 border border-gray-200;
+  }
 }
