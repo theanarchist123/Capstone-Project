@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Shravanya Andhale, Nikhil Kadam, Sanket Patil, Khushi Shukla,
+# Asma Parveen I Siddavatam and Pradnya Karekar
 """
 Clinical Value and Biomarker Normalizer.
 
@@ -49,7 +51,7 @@ class ValueNormalizer:
         """Normalizes Bloom-Richardson-Elston / Nottingham histologic grade (1-3)."""
         if val is None:
             return None, "not_reported"
-        s = str(val).strip().lower()
+        s = str(val).strip().lower().replace("_", " ")
         if s in {"1", "i", "grade 1", "grade i", "well differentiated", "low"}:
             return "grade_1", "documented"
         elif s in {"2", "ii", "grade 2", "grade ii", "moderately differentiated", "intermediate"}:

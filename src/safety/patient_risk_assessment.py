@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Shravanya Andhale, Nikhil Kadam, Sanket Patil, Khushi Shukla,
+# Asma Parveen I Siddavatam and Pradnya Karekar
 """
 Patient Organ Function & Baseline Risk Assessment Module.
 
@@ -167,6 +169,12 @@ class PatientRiskAssessor:
                 status = "normal"
                 notes = f"ANC is {anc_val}/uL (>= 1,500/uL; adequate baseline neutrophil count)."
             return {"status": status, "anc": anc_val, "platelets": plt_val, "risk_level": risk, "notes": notes}
+
+        if plt_val is not None:
+            low = plt_val < 100000
+            return {"status": "abnormal" if low else "normal", "anc": None, "platelets": plt_val,
+                    "risk_level": "high" if low else "low",
+                    "notes": f"Platelet count is {plt_val}/uL ({'<' if low else '>='} 100,000/uL). ANC not recorded."}
 
         return {
             "status": "not_reported",
